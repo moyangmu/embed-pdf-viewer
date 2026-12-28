@@ -1,5 +1,17 @@
 # @embedpdf/plugin-actions
 
+## 3.11.0
+
+### Minor Changes
+
+- [#1307](https://github.com/embedpdf/embed-pdf-viewer/pull/1307) by [@bobsingor](https://github.com/bobsingor) – A website that a button or a bookmark in a PDF opens goes to the `openUri` you give the viewer, also without `useActionsUiAdapter()`. An `openUri` in your own UI adapter still goes first, for its document; it is marked as deprecated in favor of the viewer's.
+  - Your handlers win over the browser's, whichever was installed last. In the ready-made viewer, an `alert` you set with `setUiAdapter()` was gone after a switch to another tab and back.
+  - A handler your adapter leaves out keeps the browser's way, so `setUiAdapter({ alert })` no longer turns websites off.
+  - An adapter you install with `setUiAdapter()` gets only addresses that are safe to open: `http`, `https`, `mailto` and `tel`.
+  - An action with an address that may not open has the status `'blocked'` in its result, with a `blocked` diagnostic. It was `'executed'`.
+
+- [#1309](https://github.com/embedpdf/embed-pdf-viewer/pull/1309) by [@bobsingor](https://github.com/bobsingor) – A PDF's did-save action runs once the document is really saved: after your `saveFile` stored it, and not when that failed or the user cancelled. Links and buttons in the PDF work while an upload is on its way. `documents.download()` still runs it when the bytes are read.
+
 ## 3.10.0
 
 ## 3.9.0

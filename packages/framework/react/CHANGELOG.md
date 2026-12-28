@@ -1,5 +1,33 @@
 # @embedpdf/react
 
+## 3.11.0
+
+### Minor Changes
+
+- [#1307](https://github.com/embedpdf/embed-pdf-viewer/pull/1307) by [@bobsingor](https://github.com/bobsingor) – `<Viewer>` takes an `openUri`: every website, email address and phone number a document opens goes to it instead of a new tab, from a link, a button or a bookmark. It gets the address, already checked, and `{ documentId }`, during the user's click:
+
+  ```tsx
+  <Viewer engine={engine} plugins={plugins} openUri={(uri) => setAsking(uri)}>
+  ```
+
+  Written inline is fine: each link calls the latest one, and nothing renders again. While there is one, links have no `href`, so a middle click can't go past your app. `openExternalUri()`, the viewer's own way, can be imported from `@embedpdf/react/runtime` for the links you leave to it.
+
+- [#1309](https://github.com/embedpdf/embed-pdf-viewer/pull/1309) by [@bobsingor](https://github.com/bobsingor) – `<Viewer>` takes a `saveFile` and a `printer`: every file the viewer saves, and every print, goes to them instead of a browser download and the print dialog.
+
+  ```tsx
+  <Viewer
+    engine={engine}
+    plugins={plugins}
+    saveFile={(file, { kind, documentId }) =>
+      kind === 'document' ? upload(documentId, file) : saveFile(file)
+    }
+  >
+  ```
+
+  `saveFile` gets the `File`, what it is (`kind`) and `{ documentId }`. Look at `kind`: a snapshot comes from a document too, and only `'document'` is the document itself. The new `documents.save()` saves the document with it, waits for it, and keeps the changes unsaved when it fails.
+
+  Written inline is fine: each save calls the latest one, and nothing renders again. `saveFile()` and `browserPrinter()`, the viewer's own ways, can be imported from `@embedpdf/react/runtime`; `saveFile()` now also takes a `File`.
+
 ## 3.10.0
 
 ## 3.9.0

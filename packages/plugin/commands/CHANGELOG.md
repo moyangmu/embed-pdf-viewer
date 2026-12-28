@@ -1,5 +1,11 @@
 # @embedpdf/plugin-commands
 
+## 3.11.0
+
+### Minor Changes
+
+- [#1309](https://github.com/embedpdf/embed-pdf-viewer/pull/1309) by [@bobsingor](https://github.com/bobsingor) – The `saveFile` of a `StandardCommandsPlatform` is optional: without it, the commands save with the viewer's own `saveFile`.
+
 ## 3.10.0
 
 ## 3.9.0

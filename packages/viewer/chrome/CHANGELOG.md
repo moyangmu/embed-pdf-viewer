@@ -1,5 +1,21 @@
 # @embedpdf/viewer-chrome
 
+## 3.11.0
+
+### Minor Changes
+
+- [#1307](https://github.com/embedpdf/embed-pdf-viewer/pull/1307) by [@bobsingor](https://github.com/bobsingor) – `<FullViewer>` takes an `openUri`: every website, email address and phone number a document opens goes to it instead of a new tab, and so does the privacy link of a form a grant asks the visitor to fill in. Your own handlers for a document's actions, such as an `alert`, stay when the user switches tabs.
+
+- [#1309](https://github.com/embedpdf/embed-pdf-viewer/pull/1309) by [@bobsingor](https://github.com/bobsingor) – `<FullViewer>` takes a `saveFile` and a `printer`: every file it saves goes to `saveFile` instead of a browser download (the document, extracted pages, attachments, snapshots, the signed version of a document, and exported stamps and signatures), and every print goes to `printer`.
+
+  A save that fails makes its command fail, `document:download` and `snapshot:save` included: `commands.execute()` rejects and `onExecutionFailed` hears it.
+
+### Patch Changes
+
+- [#1311](https://github.com/embedpdf/embed-pdf-viewer/pull/1311) by [@bobsingor](https://github.com/bobsingor) – The standard stamps and your own stamp libraries (`plugins.stamp.libraries`) load when the browser refuses the page its storage: for a person who blocks site data or cookies, and in a sandboxed frame. The stamps panel said the built-in stamps could not be loaded, and your own libraries never came in. Stamps and signatures people make there last until the page closes.
+
+  A read of the stored libraries that fails once is tried again when the stamps or signatures panel opens and before anything is saved, so the stored ones still come in. A new "My stamps" library could replace the stored one.
+
 ## 3.10.0
 
 ## 3.9.0

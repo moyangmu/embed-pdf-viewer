@@ -1,5 +1,29 @@
 # @embedpdf/core
 
+## 3.11.0
+
+### Minor Changes
+
+- [#1307](https://github.com/embedpdf/embed-pdf-viewer/pull/1307) by [@bobsingor](https://github.com/bobsingor) – The viewer has a setting for how links open, `openUri`: a function that gets the address and `{ documentId }` in place of opening a new tab. `fetch` is a setting beside it, so `kernel.updateSettings()` can change both while the viewer runs, and `null` is the viewer's own way again.
+
+  `PlatformToken` is there in every kernel, for plugins, commands and components of your own: `openUri(uri)` checks an address and opens it the app's way or the browser's, and `addressOf(uri)` says what would open. If you create a kernel yourself, pass `platform: browserPlatform()` from `@embedpdf/web`: without a `platform`, no address opens through it.
+
+- [#1309](https://github.com/embedpdf/embed-pdf-viewer/pull/1309) by [@bobsingor](https://github.com/bobsingor) – `documents.save()` saves the document: the PDF with every change goes to the viewer's new `saveFile`, or to the browser as a download. It resolves `{ status: 'saved' }`, or `'cancelled'` when `saveFile` rejects with an `AbortError`. The changes stay unsaved until the file is stored, so a failed upload loses nothing, and people can go on working meanwhile.
+  - `saveFile` and `printer` are settings of the viewer, beside `openUri` and `fetch`: `kernel.updateSettings()` changes them while it runs, and `null` is the viewer's own way again. `createKernel({ printer })` still sets the printer they stand in for.
+  - `PlatformToken` has `saveFile(file, { kind })`, to save a file of a plugin or component of your own with the app's `saveFile`.
+  - `createDocumentCommands()` needs no `saveFile` any more: `document:download` runs `documents.save()`.
+  - One save of a document runs at a time, also when it closed and opened again meanwhile with the same id, so a slow upload never replaces a newer file.
+  - A settings change takes an object with a function of its own whole, such as a printer or a signing key: half of one no longer passes type checking.
+  - For plugins, `ctx.afterSave(run)` runs once a save worked, and `ctx.aroundDownload()` says whether the file is read for a save (`saving`).
+
+  If you create a kernel yourself, pass `platform: browserPlatform()` from `@embedpdf/web`: without a `platform`, and without a `saveFile` of your own, nobody saves files, and the `document:download` and `snapshot:save` commands reject with `unsupported`.
+
+### Patch Changes
+
+- [#1312](https://github.com/embedpdf/embed-pdf-viewer/pull/1312) by [@bobsingor](https://github.com/bobsingor) – Open a document again right after closing it, without waiting for `close()`. `documents.open()` refused an id with `conflict` while its previous document was still closing, `openAll()` opened nothing for it, and a source function that gave that id left a failed tab. Now the new document has its tab at once, as `loading`, and opens when the old one has closed. An Angular `<epdf-stage [document]>` whose source changes to a new one with the same id, such as one with a fresh token, shows the document again instead of nothing. An id whose document is open still refuses with `conflict`.
+
+  Answers that arrive after a document closed no longer reach another document that has its id by then: a late passphrase request of a grant, or a download that clears `hasUnsavedChanges`. A `documents.retry()` whose signal was already aborted leaves the failed document as it was; its tab could no longer be closed or retried.
+
 ## 3.10.0
 
 ## 3.9.0

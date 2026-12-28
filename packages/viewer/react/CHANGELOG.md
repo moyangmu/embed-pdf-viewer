@@ -1,5 +1,34 @@
 # @embedpdf/viewer-react
 
+## 3.11.0
+
+### Minor Changes
+
+- [#1307](https://github.com/embedpdf/embed-pdf-viewer/pull/1307) by [@bobsingor](https://github.com/bobsingor) – A new `openUri` option opens the links in a document your way instead of in a new tab: every website, email address and phone number, from a link, a button or the outline.
+
+  ```tsx
+  <PDFViewer src="/contract.pdf" openUri={(uri) => setAsking(uri)} />
+  ```
+
+  It gets the address, already checked, and `{ documentId }`, during the user's click, so it may open a window. It follows its prop, and written inline is fine. `openExternalUri()`, exported next to the viewer, is the viewer's own way, for the links you leave to it.
+
+- [#1309](https://github.com/embedpdf/embed-pdf-viewer/pull/1309) by [@bobsingor](https://github.com/bobsingor) – A new `saveFile` option saves the viewer's files your way instead of as a browser download: to your server, to a folder, or through a native app.
+
+  ```tsx
+  <PDFViewer
+    src="/contract.pdf"
+    saveFile={(file, { kind, documentId }) =>
+      kind === 'document' ? upload(documentId, file) : saveFile(file)
+    }
+  />
+  ```
+
+  It gets a `File`, the document it comes from, and what it is: only `kind` `'document'` is the document itself, and an attachment, a snapshot or extracted pages come from a document too. The viewer waits for the promise you return, and the document's changes stay unsaved until it resolves. `viewer.documents.save()` saves from code. A save that fails also makes its command fail, `document:download` and `snapshot:save` included, so `onExecutionFailed` of `viewer.commands` hears it.
+
+  A new `printer` option gets every print instead of the browser's print dialog, for an app with a print path of its own.
+
+  Both follow their props, and written inline is fine. `saveFile()` and `browserPrinter()`, exported next to the viewer, are the viewer's own ways, for what you leave to them.
+
 ## 3.10.0
 
 ## 3.9.0
